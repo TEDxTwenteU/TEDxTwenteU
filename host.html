@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>TEDxTwenteU Host</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+  /* Layout: single narrow column built for a phone held in one hand. Giant "What if?" opener,
+     a scrolling strip of example questions, three real steps, the email, a sticky send bar. */
+  :root {
+    --bg: #F7F6F5;
+    --surface: #FFFFFF;
+    --fg: #0E0D0D;
+    --muted: #5E5A58;
+    --line: #E3E0DE;
+    --accent: #E62B1E;
+    --accent-ink: #FFFFFF;
+    --hero-bg: #0B0A0A;
+    --hero-fg: #FFFFFF;
+    --tedx-red: #E62B1E;
+    --font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B0A0A; --surface: #161414; --fg: #F5F3F2; --muted: #A8A29E;
+      --line: #2A2625; --accent: #FF4B3E; --accent-ink: #0B0A0A; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0A0A; --surface: #161414; --fg: #F5F3F2; --muted: #A8A29E;
+    --line: #2A2625; --accent: #FF4B3E; --accent-ink: #0B0A0A; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    padding-block: 0 6.5rem;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 38rem;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .eyebrow {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Hero */
+  .hero-band {
+    background: var(--hero-bg); color: var(--hero-fg);
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+    padding-bottom: 2.75rem;
+  }
+  .hero { display: flex; flex-direction: column; gap: 1.25rem; }
+  .brand { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: 0.01em; color: #FFFFFF; }
+  .brand b { color: var(--tedx-red); font-weight: 800; }
+  h1 {
+    font-weight: 800;
+    font-size: clamp(3.75rem, 21vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    margin-top: 1.75rem;
+    color: #FFFFFF;
+  }
+  h1 .q { color: var(--tedx-red); }
+  .lede { font-size: 1.3rem; line-height: 1.4; font-weight: 500; max-width: 26rem; text-wrap: pretty; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.25rem 0 0; list-style: none; }
+  .facts li {
+    border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 0.35rem 0.9rem;
+    font-weight: 700; font-size: 0.92rem;
+  }
+  .facts li.deadline { background: var(--tedx-red); border-color: var(--tedx-red); color: #FFFFFF; }
+
+  /* Question strip */
+  .strip { overflow: hidden; background: var(--accent); color: var(--accent-ink); padding-block: 0.9rem; }
+  .strip-track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+  .strip-track span {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; white-space: nowrap;
+    padding-right: 2.5rem; letter-spacing: 0;
+  }
+  .strip-track span::after { content: "?"; opacity: 0.7; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .strip { overflow-x: auto; }
+    .strip-track { animation: none; }
+  }
+
+  section { padding-block: 2.75rem 0; }
+  h2 { font-weight: 800; font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.12; letter-spacing: 0; margin-top: 0.6rem; }
+  .sub { color: var(--muted); margin-top: 0.8rem; max-width: 30rem; text-wrap: pretty; }
+
+  /* Steps: a real sequence, so numbered */
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 1.5rem 0 0; display: flex; flex-direction: column; gap: 0.9rem; }
+  .steps li {
+    counter-increment: step; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.9rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.1rem 1.15rem;
+  }
+  .steps li::before {
+    content: counter(step); font-family: var(--font-display); font-weight: 800; font-size: 2.4rem;
+    line-height: 0.95; color: var(--accent);
+  }
+  .steps strong { display: block; font-size: 1.12rem; margin-bottom: 0.2rem; }
+  .steps span { color: var(--muted); }
+
+  /* Email card */
+  .mail {
+    margin-top: 1.5rem; background: var(--fg); color: var(--bg); border-radius: 18px;
+    padding: 1.4rem 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 1rem;
+  }
+  .mail .eyebrow { color: inherit; opacity: 0.7; }
+  .addr {
+    font-family: var(--font-display); font-weight: 800; letter-spacing: 0;
+    font-size: clamp(1.1rem, 5.4vw, 1.6rem); line-height: 1.2; overflow-wrap: anywhere;
+    user-select: all; -webkit-user-select: all;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .btn {
+    font: inherit; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.6rem 1.25rem; border-radius: 999px; border: 2px solid transparent;
+    flex: 1 1 9rem;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
+  .mail .note { font-size: 0.92rem; opacity: 0.75; }
+
+  .include { margin: 1.5rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .include li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.7rem; }
+  .include li::before { content: ""; width: 0.55rem; height: 0.55rem; background: var(--accent); border-radius: 50%; margin-top: 0.55rem; }
+
+  /* Tips */
+  .tips { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 1.25rem; border-top: 1px solid var(--line); }
+  .tip { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+  .tip strong { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; letter-spacing: 0; display: block; }
+  .tip p { color: var(--muted); margin-top: 0.15rem; }
+
+  /* Link card to the other page */
+  .switch {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    margin-top: 1.25rem; padding: 1.2rem 1.25rem; border-radius: 18px;
+    background: var(--surface); border: 1.5px solid var(--line); text-decoration: none;
+  }
+  .switch strong { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; display: block; }
+  .switch span { color: var(--muted); }
+  .switch .arrow { font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; color: var(--accent); flex: none; }
+  .switch:hover { border-color: var(--accent); }
+  .backlink { color: #FFFFFF; opacity: 0.8; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+  .backlink:hover { opacity: 1; text-decoration: underline; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  footer { padding-block: 3rem 1rem; color: var(--muted); font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  footer b { color: var(--fg); font-family: var(--font-display); font-size: 1rem; }
+
+  /* Sticky send bar */
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    background: var(--bg); border-top: 1px solid var(--line);
+    padding-top: 0.7rem;
+    padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .bar-inner { max-width: 38rem; margin-inline: auto; }
+  .bar .btn { width: 100%; flex: none; }
+
+</style>
+
+</head>
+<body>
+<main>
+  <div class="hero-band">
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-top">
+          <div class="brand"><b>TEDx</b>TwenteU</div>
+          <a class="backlink" href="index.html">← Speakers</a>
+        </div>
+        <h1>Host<span class="q">?</span></h1>
+        <p class="lede">Do you love a microphone and a full room? Apply to host TEDxTwenteU and guide the audience through the night.</p>
+        <ul class="facts">
+          <li>2 June</li>
+          <li>University of Twente campus</li>
+          <li class="deadline">Apply before 31 January 2027, 23.59</li>
+        </ul>
+      </header>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>What if you opened the night</span>
+      <span>What if your voice set the tone</span>
+      <span>What if you were the first face on stage</span>
+      <span>What if you connected every talk</span>
+      <span>What if you opened the night</span>
+      <span>What if your voice set the tone</span>
+      <span>What if you were the first face on stage</span>
+      <span>What if you connected every talk</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="role">
+      <div class="eyebrow">The role</div>
+      <h2>The voice that holds the evening together.</h2>
+      <p class="sub">The host welcomes the audience, introduces every speaker and keeps the energy going between talks. Our theme this year is <strong>What if?</strong>, and you set the mood for it from the very first minute.</p>
+    </section>
+
+    <section id="apply">
+      <div class="eyebrow">How to apply</div>
+      <h2>One video. Three parts.</h2>
+      <p class="sub">Send us your video before <strong>31st January 2027 at 23.59</strong>.</p>
+      <ol class="steps">
+        <li><div><strong>Introduce yourself</strong><span>Tell us briefly who you are and what you study or do.</span></div></li>
+        <li><div><strong>Why you?</strong><span>Explain why you would be a good fit to host TEDxTwenteU.</span></div></li>
+        <li><div><strong>Open the event</strong><span>Show us how you would open the night: a short intro of the event, as if the audience were in front of you.</span></div></li>
+      </ol>
+
+      <div class="mail" id="send">
+        <div class="eyebrow">Send your video before 31 January 2027, 23.59 to</div>
+        <div class="addr" id="addr">tedxtwenteu@gmail.com</div>
+        <div class="row">
+          <a class="btn btn-primary" id="mailbtn" href="mailto:tedxtwenteu@gmail.com?subject=Host%20application">Open email</a>
+          <button class="btn btn-ghost" id="copybtn" type="button">Copy address</button>
+        </div>
+        <p class="note" id="note">If the button does nothing on your phone, copy the address and send the email from your mail app.</p>
+      </div>
+
+      <ul class="include">
+        <li><span>Your video, attached or as a link we can open</span></li>
+        <li><span>Your name and what you study or do</span></li>
+      </ul>
+    </section>
+
+    <section id="good-to-know">
+      <div class="eyebrow">Good to know</div>
+      <h2>Anyone can apply.</h2>
+      <div class="tips">
+        <div class="tip"><strong>No experience needed</strong><p>You don't need to have hosted an event before. Enthusiasm and presence matter most.</p></div>
+        <div class="tip"><strong>Workshop optional</strong><p>Our speakers take a public speaking workshop with a certified agency. As host you don't have to, but you are welcome to join.</p></div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="eyebrow">Before you hit record</div>
+      <h2>Make us want to listen.</h2>
+      <div class="tips">
+        <div class="tip"><strong>Be yourself</strong><p>We are looking for a real person, not a script. Let your personality show.</p></div>
+        <div class="tip"><strong>Own the opening</strong><p>Imagine a full room in front of you. Grab their attention in the first few seconds.</p></div>
+        <div class="tip"><strong>Keep it short</strong><p>A couple of minutes for the whole video is enough.</p></div>
+        <div class="tip"><strong>Simple setup</strong><p>A phone camera, good light and a quiet spot are all you need.</p></div>
+      </div>
+    </section>
+
+    <section id="speaker">
+      <div class="eyebrow">Have an idea instead?</div>
+      <h2>Apply as a speaker.</h2>
+      <a class="switch" href="index.html">
+        <div><strong>Speak at TEDxTwenteU</strong><span>Pitch your "What if?" and take the stage.</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <footer>
+      <b>TEDxTwenteU</b>
+      <span>A committee of the student union at the University of Twente.</span>
+      <span>This independent TEDx event is operated under license from TED.</span>
+    </footer>
+  </div>
+
+  <div class="bar">
+    <div class="bar-inner">
+      <a class="btn btn-primary" href="#send">Send your video</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  (function () {
+    var addr = "tedxtwenteu@gmail.com";
+    var btn = document.getElementById("copybtn");
+    var note = document.getElementById("note");
+    var box = document.getElementById("addr");
+
+    function selectAddress() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(box);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+    }
+
+    btn.addEventListener("click", function () {
+      var done = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy address"; }, 2000);
+      };
+      var fail = function () {
+        selectAddress();
+        note.textContent = "The address is selected. Copy it and paste it into your mail app.";
+      };
+      try {
+        navigator.clipboard.writeText(addr).then(done, fail);
+      } catch (e) { fail(); }
+    });
+  })();
+</script>
+</body>
+</html>
